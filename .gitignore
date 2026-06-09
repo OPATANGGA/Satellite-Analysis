@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ไฟล์แคชภาพดาวเทียมที่ดาวน์โหลดมา
+cache/
+*.nc
+*.png.tmp
+
+# IDE / ระบบปฏิบัติการ
+.vscode/
+.idea/
+.DS_Store
+
+# ไฟล์ตั้งค่าลับ (เก็บ API key)
+.env
+.env.local

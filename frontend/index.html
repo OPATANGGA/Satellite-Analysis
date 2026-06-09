@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบวิเคราะห์ข้อมูลเมฆจากดาวเทียม</title>
+  <meta name="description" content="วิเคราะห์ภาพถ่ายดาวเทียมอินฟราเรด (IR) จำแนกประเภทเมฆ ความสูง และอุณหภูมิ" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🛰️</span>
+        <div>
+          <h1>ระบบวิเคราะห์ข้อมูลเมฆจากดาวเทียม</h1>
+          <p class="subtitle">วิเคราะห์ภาพถ่ายดาวเทียมอินฟราเรด (IR) อัตโนมัติ</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- แผงควบคุม -->
+    <section class="controls card" aria-label="ตัวเลือกการวิเคราะห์">
+      <div class="control-group">
+        <label for="provider">แหล่งข้อมูลดาวเทียม</label>
+        <select id="provider">
+          <option value="sample">ข้อมูลตัวอย่าง (Demo)</option>
+          <option value="jma">JMA – Himawari (ญี่ปุ่น)</option>
+          <option value="noaa">NOAA – GOES (สหรัฐฯ)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="surface">อุณหภูมิพื้นผิวอ้างอิง (°C)</label>
+        <input id="surface" type="number" value="30" step="1" min="-20" max="50" />
+      </div>
+      <div class="control-group control-actions">
+        <button id="refresh" class="btn-primary" type="button">
+          <span class="btn-icon" aria-hidden="true">🔄</span> วิเคราะห์ล่าสุด
+        </button>
+      </div>
+    </section>
+
+    <!-- แถบสถานะ -->
+    <div id="status" class="status-bar" role="status" aria-live="polite"></div>
+
+    <!-- เนื้อหาผลวิเคราะห์ -->
+    <div id="result" class="result-grid" hidden>
+      <!-- ภาพดาวเทียม -->
+      <section class="card image-card">
+        <div class="card-head">
+          <h2>ภาพถ่ายดาวเทียม IR (ลงสีวิเคราะห์)</h2>
+          <span id="liveBadge" class="badge"></span>
+        </div>
+        <div class="image-wrap">
+          <img id="satImage" alt="ภาพถ่ายดาวเทียมอินฟราเรดที่ลงสีวิเคราะห์แล้ว" />
+          <div id="hotspot" class="hotspot" title="จุดยอดเมฆสูงสุด"></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <p class="meta" id="sceneMeta"></p>
+      </section>
+
+      <!-- สรุปข้อมูลสำคัญ -->
+      <section class="summary-cards">
+        <div class="card stat-card">
+          <div class="stat-label">ประเภทเมฆเด่น</div>
+          <div class="stat-value" id="domType">–</div>
+          <div class="stat-sub" id="domTypeIntl"></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">ความสูงยอดเมฆสูงสุด</div>
+          <div class="stat-value" id="maxHeight">–</div>
+          <div class="stat-sub">ฟุต (ft)</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">อุณหภูมิยอดเมฆต่ำสุด</div>
+          <div class="stat-value" id="minTemp">–</div>
+          <div class="stat-sub">องศาเซลเซียส (°C)</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">พื้นที่เมฆปกคลุม</div>
+          <div class="stat-value" id="cloudCover">–</div>
+          <div class="stat-sub">เปอร์เซ็นต์ของพื้นที่</div>
+        </div>
+      </section>
+
+      <!-- ตารางการกระจายประเภทเมฆ -->
+      <section class="card distribution-card">
+        <div class="card-head">
+          <h2>การกระจายประเภทเมฆในพื้นที่</h2>
+        </div>
+        <div id="distribution" class="distribution-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>ระบบวิเคราะห์ข้อมูลเมฆจากดาวเทียม · พัฒนาเพื่อสนับสนุนงานสารสนเทศข้อมูลข่าวอากาศ</p>
+      <p class="disclaimer">หมายเหตุ: ค่าความสูงและอุณหภูมิเป็นการประมาณจากภาพ IR ตามบรรยากาศมาตรฐาน เพื่อใช้ประกอบการวิเคราะห์เบื้องต้น</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

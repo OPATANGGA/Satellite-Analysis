@@ -1,0 +1,17 @@
+"""สคริปต์เริ่มต้นเซิร์ฟเวอร์ระบบวิเคราะห์ข้อมูลเมฆจากดาวเทียม.
+
+วิธีใช้งาน:
+    python run.py
+
+จากนั้นเปิดเบราว์เซอร์ไปที่ http://localhost:8000
+"""
+
+import uvicorn
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "backend.main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True,
+    )
